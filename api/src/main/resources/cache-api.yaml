@@ -1,0 +1,9 @@
+caches:
+    userSearchLocales:
+        configuration: "user-search-locales"
+    conceptIdsByMapping:
+        configuration: "concept-ids-by-mapping"
+    rolePrivileges:
+        configuration: "role-privileges"
+    globalProperties:
+        configuration: "global-properties"
