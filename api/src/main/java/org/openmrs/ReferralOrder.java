@@ -20,12 +20,58 @@ import org.hibernate.envers.Audited;
 public class ReferralOrder extends ServiceOrder {
 
 	private static final long serialVersionUID = 1L;
+
+	private Provider referredToProvider;
+
+	private Location referredToLocation;
 	
 	/**
 	 * Default Constructor
 	 */
 	public ReferralOrder() {
 		
+	}
+
+	/**
+	 * Gets the provider this order is referred to.
+	 *
+	 * @return the referred provider
+	 */
+	public Provider getReferredToProvider() {
+		return referredToProvider;
+	}
+
+	/**
+	 * Sets the provider this order is referred to.
+	 *
+	 * @param referredToProvider the referred provider to set
+	 */
+	public void setReferredToProvider(Provider referredToProvider) {
+		this.referredToProvider = referredToProvider;
+	}
+
+	/**
+	 * Gets the location this order is referred to.
+	 *
+	 * @return the referred location
+	 */
+	public Location getReferredToLocation() {
+		return referredToLocation;
+	}
+
+	/**
+	 * Sets the location this order is referred to.
+	 *
+	 * @param referredToLocation the referred location to set
+	 */
+	public void setReferredToLocation(Location referredToLocation) {
+		this.referredToLocation = referredToLocation;
+	}
+
+	private ReferralOrder copyReferralFields(ReferralOrder target) {
+		target.setReferredToProvider(getReferredToProvider());
+		target.setReferredToLocation(getReferredToLocation());
+		return target;
 	}
 	
 	/**
@@ -35,7 +81,7 @@ public class ReferralOrder extends ServiceOrder {
 	public ReferralOrder copy() {
 		ReferralOrder newOrder = new ReferralOrder();
 		super.copyHelper(newOrder);
-		return newOrder;
+		return copyReferralFields(newOrder);
 	}
 	
 	/**
@@ -61,6 +107,6 @@ public class ReferralOrder extends ServiceOrder {
 	public ReferralOrder cloneForRevision() {
 		ReferralOrder newOrder = new ReferralOrder();
 		super.cloneForRevisionHelper(newOrder);
-		return newOrder;
+		return copyReferralFields(newOrder);
 	}
 }

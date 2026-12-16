@@ -171,4 +171,33 @@
 		</createIndex>
 	</changeSet>
 
+	<changeSet id="20261216-add-referral-order-provider-location" author="Naveen Heshan">
+		<preConditions onFail="MARK_RAN">
+			<tableExists tableName="referral_order"/>
+			<not>
+				<columnExists tableName="referral_order" columnName="referred_to_provider"/>
+			</not>
+			<not>
+				<columnExists tableName="referral_order" columnName="referred_to_location"/>
+			</not>
+		</preConditions>
+		<comment>Add referred_to_provider and referred_to_location columns to referral_order</comment>
+		<addColumn tableName="referral_order">
+			<column name="referred_to_provider" type="int"/>
+			<column name="referred_to_location" type="int"/>
+		</addColumn>
+		<addForeignKeyConstraint constraintName="referral_order_referred_to_provider_fk"
+								 baseTableName="referral_order" baseColumnNames="referred_to_provider"
+								 referencedTableName="provider" referencedColumnNames="provider_id"/>
+		<addForeignKeyConstraint constraintName="referral_order_referred_to_location_fk"
+								 baseTableName="referral_order" baseColumnNames="referred_to_location"
+								 referencedTableName="location" referencedColumnNames="location_id"/>
+		<createIndex indexName="referral_order_referred_to_provider_index" tableName="referral_order">
+			<column name="referred_to_provider"/>
+		</createIndex>
+		<createIndex indexName="referral_order_referred_to_location_index" tableName="referral_order">
+			<column name="referred_to_location"/>
+		</createIndex>
+	</changeSet>
+
 </databaseChangeLog>
