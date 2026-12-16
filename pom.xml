@@ -1310,7 +1310,7 @@
 		<aspectjVersion>1.9.24</aspectjVersion>
 		<jacksonVersion>2.19.1</jacksonVersion>
 		<junitVersion>5.11.4</junitVersion>
-		<byteBuddyVersion>1.12.18</byteBuddyVersion>
+		<byteBuddyVersion>1.18.17</byteBuddyVersion>
 		<mockitoVersion>3.12.4</mockitoVersion>
 		<hamcrestVersion>3.0</hamcrestVersion>
 
