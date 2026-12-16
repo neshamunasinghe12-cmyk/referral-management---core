@@ -160,6 +160,8 @@
             <property name="numberOfRepeats" type="int" column="number_of_repeats"/>
             <many-to-one name="frequency" class="org.openmrs.OrderFrequency" />
 			<many-to-one name="location" class="org.openmrs.Concept" />
+			<many-to-one name="referredToProvider" class="org.openmrs.Provider" column="referred_to_provider" />
+			<many-to-one name="referredToLocation" class="org.openmrs.Location" column="referred_to_location" />
 			
         </joined-subclass>
         
